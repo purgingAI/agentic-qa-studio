@@ -1,0 +1,32 @@
+id: TC_001
+name: Valid login lands on the Dashboard
+module: Authentication
+priority: P1
+tags:
+- smoke
+- functional
+- P1
+author: Mira
+requirement: ''
+status: passing
+created_at: ''
+updated_at: '2026-09-06 21:16:27'
+description: Confirms that a merchant Admin can sign in to the Merchant Portal with valid credentials,
+  that the portal issues an access token, and that the Dashboard renders with its wallet balance
+  and all four KPI cards. This is the gate for every other test in the suite -- if this fails, nothing
+  else can be trusted.
+prompt: "Open the OpenWallet Merchant Portal login page.\nType the email and password like a human would,\
+  \ character by character.\nClick \"Log In\".\nVerify that:\n  - the browser leaves the /auth/login\
+  \ route\n  - an accessToken is stored in localStorage under the \"logged-user\" key\n  - we land\
+  \ on #/dashboard\n  - the OpenWallet Biz Wallet balance is visible and is a positive number\n  - all\
+  \ four KPI cards are present: Total Incoming, Refunds, Settlements, Pending Approvals\n  - the\
+  \ sidebar renders all 11 entitled modules\nDo not modify any data."
+preconditions:
+- Valid merchant Admin credentials are configured in .env
+- The UAT environment is reachable
+expected:
+- The portal redirects away from the login route after submitting
+- An access token is present in localStorage
+- The Dashboard displays the OpenWallet Biz Wallet balance
+- All four KPI cards render
+- The sidebar lists all 11 modules

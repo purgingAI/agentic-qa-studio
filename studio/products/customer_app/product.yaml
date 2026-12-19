@@ -1,0 +1,28 @@
+# The Customer App model: the OpenWallet wallet app (Flutter). Runs live on the Studio's Android emulator.
+id: customer_app
+name: Customer App
+status: live
+order: 3
+kind: android
+summary: The OpenWallet wallet app customers use — send money, pay merchants and payment links, cards, bills, cross-border.
+
+env:
+  name: UAT
+  api: https://uatapi.example.com
+  # Android package names this product's builds can carry (dev / uat / prod flavours)
+  packages: [com.openwallet.wallet.app.dev, com.openwallet.wallet.app.uat, com.openwallet.wallet.app, ae.openwallet.wallet.app]
+
+branches:
+  main: env/dev
+
+fe:
+  kind: flutter
+  repo: ~/Downloads/customer-app-global
+  remote: https://git.example.com/global/wallet/wallet-mobile-app/customer-app-flutter/customer-app-global.git
+  root: lib
+
+be:
+  repo: ~/Documents/core-api
+  remote: https://git.example.com/global/wallet/core-api/core-api.git
+  modules: [User, Transaction, PaymentLink, Product, Velocity, Notification, IncentiveEngine]
+  own: [User, PaymentLink]

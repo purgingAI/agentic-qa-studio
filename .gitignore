@@ -1,0 +1,31 @@
+# Secrets — NEVER commit
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated output
+reports/
+downloads/
+*.log
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+
+# Saved Playwright session state -- contains a live auth token
+.auth/
+
+# Product-model caches and local ticket work (rebuilt from git; per machine)
+data/brain/
+data/apks/
+data/emulator*.log
+data/helpers.json
+data/recipes/
+*.apk

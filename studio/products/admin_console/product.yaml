@@ -1,0 +1,51 @@
+# The Admin Console model: OpenWallet's back-office (ops, risk, support) — Angular, same back end as the portal.
+id: admin_console
+name: Admin Console
+status: live
+order: 2
+kind: web
+summary: The back-office portal ops, risk and support staff use — merchants, transactions, payment links, velocity, incentives.
+
+env:
+  name: UAT
+  web: https://uatadmin.example.com
+  api: https://uatapi.example.com
+  # how the live runner signs in (the password itself is entered in the Studio, never stored)
+  login: {url: "/#/auth/login", user: "#username", password: "#password", tick: "#authCheck", submit: "button[type=submit]"}
+
+branches:
+  main: env/dev
+
+fe:
+  kind: angular
+  repo: ~/Downloads/admin-console
+  remote: https://git.example.com/global/wallet/admin_console/admin-console/admin-console.git
+  root: src/app
+  urls:
+    API_URLBLAZE: ""
+    API_URLBLAZEOLD: ""
+    API_URL: "/"
+    API_URL1: /api/v1
+    API_TREASURY_URL: /tms-system
+    ONBOARDING_WEBFLOW_URL: /onboarding-webflow
+
+be:
+  repo: ~/Documents/core-api
+  remote: https://git.example.com/global/wallet/core-api/core-api.git
+  modules: [PaymentLink, Velocity, Transaction, User, UserManagement, MerchantHierarchy, IncentiveEngine, UserSegmentation, Notification, Product, TransactionMonitoring, Authorizer]
+  own: [PaymentLink, Velocity, IncentiveEngine, UserSegmentation]
+
+tests: tests_admin
+
+modules:
+  Payment Links: [payment-link-report]
+  Velocity Limits: [velocity-check]
+  Merchants: [merchants, merchant-summary, merchant-compliance, link-merchant, negative-merchant, view-hierarchy]
+  Transactions: [super-transactions, wallet-transaction-report, merchant-transaction-report, onhold-transaction-report, settlement-report, remittance-reports]
+  Incentive Engine: [incentive-engine]
+  Segmentation: [segmentation]
+  Notifications: [notification]
+  User Management: [user-management, user-management-new]
+  Customers: [customers]
+  Risk & Monitoring: [risk-and-monitoring, real-time-risk-monitor, fraud-prevention, risk-register, screening-utility]
+  Products & Providers: [product-management, product-category-management, product-subcategory-management, service-provider-management, smart-router]

@@ -1,0 +1,28 @@
+id: ENGINE
+name: Playwright engine is ready
+module: Engine
+priority: P1
+tags:
+- smoke
+- infrastructure
+author: Mira
+requirement: ''
+status: passing
+description: >-
+  Not a product test case. It answers one question before any real test spends time on the
+  portal: does the shared session this whole suite depends on actually work? A dead shared
+  session does not announce itself, it produces screens that render their shell, never load
+  their data, and time out forty seconds later saying "element not visible" -- and every
+  test reports that separately as if it were a product defect. This turns twenty misleading
+  failures into one honest sentence at the top of the run.
+prompt: >-
+  Load the Dashboard using the session the run is already holding, and verify the OpenWallet Biz
+  Wallet BALANCE renders, not merely the words next to it. The caption comes from the
+  Angular template and appears whether or not the API answered; the figure can only come
+  from a successful API call, so it is the only thing that proves the session is alive.
+  Do not sign in, and do not modify any data.
+preconditions:
+- The run has restored or created a portal session
+expected:
+- The Dashboard route is reached
+- The OpenWallet Biz Wallet balance renders, proving the session can fetch data

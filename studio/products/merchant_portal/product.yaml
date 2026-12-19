@@ -1,0 +1,65 @@
+# The Merchant Portal model: where its knowledge comes from.
+# Everything is read straight from git objects (git show <branch>:<file>), so the model can know env/dev
+# and env/uat side by side without checking anything out.
+id: merchant_portal
+name: Merchant Portal
+status: live
+order: 1
+kind: web
+summary: The web portal merchants use for transactions, refunds, settlements, payouts, stores and users.
+
+env:
+  name: UAT
+  web: https://uatmerchant.example.com
+  api: https://api.example.com
+  login: {url: "/#/auth/login", user: "input[formcontrolname='username'], input[type='email']", password: "input[formcontrolname='password'], input[type='password']", submit: "button:has-text('Log In')"}
+
+# the main branch: the model reads it, and What's New shows its recent changes
+branches:
+  main: env/dev
+
+fe:
+  kind: angular
+  repo: ~/Documents/merchant-portal-global
+  remote: https://git.example.com/global/wallet/merchant-portal/merchant-portal-global.git
+  root: src/app
+  # environment.ts variable → backend context path
+  urls:
+    MERCHANT_PORTAL_URL: /merchant-portal
+    USER_MANAGEMENT_URL: /user-management
+    MERCHANT_HIERARCHY_URL: /merchant-hierarchy
+    PARTNER_PORTAL_URL: /partner-portal
+    AUTHORIZER_URL: /auth
+    TRANSACTION_URL: /transaction
+    API_URL: ""
+
+be:
+  repo: ~/Documents/core-api
+  remote: https://git.example.com/global/wallet/core-api/core-api.git
+  modules: [MerchantPortal, UserManagement, MerchantHierarchy, StoreManagement, Authorizer, Transaction, PartnerPortal, PaymentLink]
+  own: [MerchantPortal, MerchantHierarchy, StoreManagement, PartnerPortal, PaymentLink]
+
+tests: tests_pw
+
+# FE folder (src/app/pages/<folder>, src/app/components/<folder>) → the module names testers use
+# (the same names the existing testcase.yaml files use)
+modules:
+  Dashboard: [dashboard]
+  Transactions: [transaction-report, unified-transaction-detail-modal]
+  Refunds: [refund-pin-dialog, refund-preview-modal, refund-preview-dialog]
+  Settlements: [settlement]
+  Payouts: [payout, payout-limit-modal, payout-processing-dialog, add-beneficiary-modal]
+  VAT: [vat-invoice]
+  Notifications: [notification, notifications]
+  Business Overview: [business-overview]
+  Store List: [store-list, store]
+  Manage Approvals: [manage-approvals, approvals]
+  User Management: [user-management, user-roles]
+  Cashier Management: [cashier-management]
+  Profile & Security: [merchant-profile, user-profile, change-password, tfa-security]
+  Authentication: [login, otp-verification, forgot-password-otp-verification, reset-password, email-verify, register, lock]
+  Knowledge Hub: [knowledge-hub]
+  Support: [support]
+  QR Codes: [qr_code]
+  Documents: [document-view]
+  Partner: [partner-portal]

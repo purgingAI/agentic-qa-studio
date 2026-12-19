@@ -1,0 +1,54 @@
+id: TC_048
+name: The Dashboard states figures a merchant can trust at a glance
+module: Dashboard
+priority: P1
+tags:
+- functional
+- reconciliation
+- read-only
+- P1
+author: Mira
+requirement: Master plan 7.2 - TC_011, TC_012, TC_014, TC_017
+status: generated
+created_at: '2026-10-05 21:30:00'
+updated_at: '2026-10-05 21:30:00'
+description: >-
+  The first screen every merchant opens, and it had no coverage at all. Four P1 scenarios
+  from the plan. Every figure here is money or a count and the screen's whole job is to be
+  trusted at a glance, which makes a BLANK the thing worth hunting: a card showing nothing
+  is read as zero, and zero refunds today and the refunds call failed call for opposite
+  reactions. Values are never asserted against written-down numbers - they change hourly and
+  a test that pinned them would fail for the one reason that means nothing. Read-only.
+prompt: >-
+  Open the Dashboard.
+
+  Verify all four headline cards are present: Total Incoming, Refunds, Settlements and
+  Pending Approvals.
+
+  Verify each one states a number. A card with no figure is read as zero by anybody
+  skimming, and the difference between zero and this did not load is the whole value of the
+  screen.
+
+  Verify the Biz Wallet states both a balance and a status.
+
+  Verify the screen names the merchant its figures belong to. A user with access to several
+  cannot otherwise tell whose money they are reading.
+
+  Verify Today, This Week and This Month are all offered, that exactly one is marked as
+  chosen, and that choosing another one changes which is marked. Every figure means
+  something different depending on the answer.
+
+  Verify the Pending Approvals card agrees with the count on Manage Approvals. TC_005
+  reconciles the same pair from the other side; this one proves the dashboard copy is right,
+  and a card that quietly stopped updating would pass there and fail here.
+
+  Read-only. Put the period back as you found it.
+preconditions:
+- Logged in as a merchant Admin
+expected:
+- All four headline cards are present and each states a number
+- The wallet states a balance and a status
+- The merchant is named
+- Three periods are offered and exactly one is chosen
+- Changing the period changes what is marked as chosen
+- Pending Approvals agrees with Manage Approvals

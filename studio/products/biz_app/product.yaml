@@ -1,0 +1,25 @@
+# The OpenWallet Biz model: the merchant's mobile app. Its source repo is not visible to us, so the model knows it from
+# the back-end services it calls and from a scan of the APK dropped into the Studio.
+id: biz_app
+name: OpenWallet Biz App
+status: live
+order: 4
+kind: android
+summary: The merchant's mobile app — create and share payment links, collect payments, see transactions and stores.
+
+env:
+  name: UAT
+  api: https://uatapi.example.com
+  packages: [com.openwallet.merchant.app.dev, com.openwallet.merchant.app, com.openwallet.biz, com.openwallet.biz.dev, com.openwallet.biz.app, com.openwallet.merchant.app, com.openwallet.merchant.app.dev]
+
+branches:
+  main: env/dev
+
+fe:
+  kind: apk          # no source: screens and texts come from the APK (apk_scan.py)
+
+be:
+  repo: ~/Documents/core-api
+  remote: https://git.example.com/global/wallet/core-api/core-api.git
+  modules: [PaymentLink, MerchantPortal, StoreManagement, MerchantHierarchy, Transaction, Velocity, UserManagement]
+  own: [PaymentLink, StoreManagement]
